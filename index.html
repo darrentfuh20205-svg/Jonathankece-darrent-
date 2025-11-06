@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GamerHub - Your Gaming Paradise</title>
+   <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+        color: #fff;
+        min-height: 100vh;
+    }
+
+    .navbar {
+        background: rgba(10, 14, 39, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 5%;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 4px 20px rgba(138, 43, 226, 0.3);
+        border-bottom: 2px solid #8a2be2;
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .logo {
+        /* Properti yang sudah ada */
+        font-size: 1.8rem;
+        font-weight: bold;
+        background: linear-gradient(45deg, #8a2be2, #ff00ff);
+        text-shadow: 0 0 30px rgba(138, 43, 226, 0.5);
+
+        /* --- Properti untuk Bentuk Persegi Panjang Melengkung --- */
+
+        /* Menambahkan ruang di sekitar teks agar membentuk persegi panjang */
+        padding: 0.5rem 1.5rem; /* Atas/Bawah: 0.5rem, Kiri/Kanan: 1.5rem */
+
+        /* Membuat sudut melengkung */
+        border-radius: 10px; /* Nilai ini bisa diubah sesuai keinginan kelengkungan */
+
+        /* Memastikan elemen berperilaku sebagai kotak */
+        display: inline-block; /* Agar padding dan width/height berfungsi, dan tetap inline dengan konten lain */
+
+        /* Opsi: Mengubah warna teks agar lebih kontras di latar belakang gradien */
+        color: white; 
+        
+        /* Opsi: Menghilangkan dekorasi teks default jika ini adalah tautan */
+        text-decoration: none; 
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 500;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .nav-links a:hover {
+        background: rgba(138, 43, 226, 0.2);
+        transform: translateY(-2px);
+    }
+
+    .nav-links a.active {
+        background: linear-gradient(45deg, #8a2be2, #ff00ff);
+        box-shadow: 0 4px 15px rgba(138, 43, 226, 0.4);
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 100px auto 0;
+        padding: 2rem 5%;
+    }
+
+    .section {
+        display: none;
+        animation: fadeIn 0.5s ease;
+    }
+
+    .section.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+        text-align: center;
+        padding: 3rem 0;
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.1), rgba(255, 0, 255, 0.1));
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        border: 2px solid rgba(138, 43, 226, 0.3);
+    }
+
+    .hero h1 {
+        font-size: 3rem;
+        margin-bottom: 1rem;
+        background: linear-gradient(45deg, #8a2be2, #ff00ff);
+        
+        
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        color: #b8b8ff;
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+
+    .feature-card {
+        background: rgba(26, 31, 58, 0.8);
+        padding: 2rem;
+        border-radius: 15px;
+        border: 2px solid rgba(138, 43, 226, 0.3);
+        transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-10px);
+        border-color: #8a2be2;
+        box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+    }
+
+    .feature-card h3 {
+        color: #ff00ff;
+        margin-bottom: 1rem;
+        font-size: 1.5rem;
+    }
+
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 2rem;
+        margin: 2rem 0;
+    }
+
+    .product-card {
+        background: rgba(26, 31, 58, 0.9);
+        border-radius: 15px;
+        overflow: hidden;
+        border: 2px solid rgba(138, 43, 226, 0.3);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .product-card:hover {
+        transform: translateY(-10px);
+        border-color: #8a2be2;
+        box-shadow: 0 15px 40px rgba(138, 43, 226, 0.5);
+    }
+
+    .product-img {
+        width: 100%;
+        height: 200px;
+        background: linear-gradient(135deg, #1a1f3a, #2a2f4a);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        border-bottom: 2px solid rgba(138, 43, 226, 0.3);
+    }
+
+    .product-info {
+        padding: 1.5rem;
+    }
+
+    .product-info h3 {
+        color: #ff00ff;
+        margin-bottom: 0.5rem;
+    }
+
+    .product-info p {
+        color: #b8b8ff;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+
+    .price {
+        font-size: 1.5rem;
+        color: #00ff88;
+        font-weight: bold;
+        margin-bottom: 1rem;
+    }
+
+    .btn {
+        background: linear-gradient(45deg, #8a2be2, #ff00ff);
+        color: white;
+        border: none;
+        padding: 0.8rem 2rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn:hover {
+        transform: scale(1.05);
+        box-shadow: 0 5px 20px rgba(138, 43, 226, 0.6);
+    }
+
+    .profile-section {
+        max-width: 800px;
+        margin: 0 auto;
+    }
+
+    .profile-card {
+        background: rgba(26, 31, 58, 0.9);
+        border-radius: 20px;
+        padding: 3rem;
+        border: 2px solid rgba(138, 43, 226, 0.3);
+        box-shadow: 0 10px 40px rgba(138, 43, 226, 0.3);
+    }
+
+    .profile-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+
+    .profile-avatar {
+        width: 150px;
+        height: 150px;
+        background: linear-gradient(135deg, #8a2be2, #ff00ff);
+        border-radius: 50%;
+        margin: 0 auto 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+    }
+
+    .profile-info {
+        display: grid;
+        gap: 1.5rem;
+    }
+
+    .info-row {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 1rem;
+        padding: 1rem;
+        background: rgba(10, 14, 39, 0.5);
+        border-radius: 10px;
+        border-left: 4px solid #8a2be2;
+    }
+
+    .info-label {
+        color: #ff00ff;
+        font-weight: bold;
+    }
+
+    .info-value {
+        color: #b8b8ff;
+    }
+
+    .about-content {
+        background: rgba(26, 31, 58, 0.8);
+        padding: 3rem;
+        border-radius: 20px;
+        border: 2px solid rgba(138, 43, 226, 0.3);
+        line-height: 1.8;
+    }
+
+    .about-content h2 {
+        color: #ff00ff;
+        margin-bottom: 1.5rem;
+        font-size: 2rem;
+    }
+
+    .about-content p {
+        color: #b8b8ff;
+        margin-bottom: 1rem;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        margin-bottom: 2rem;
+        text-align: center;
+        background: linear-gradient(45deg, #8a2be2, #ff00ff);
+        
+        
+    }
+
+    footer {
+        background: linear-gradient(135deg, rgba(138, 43, 226, 0.3), rgba(255, 0, 255, 0.3));
+        backdrop-filter: blur(10px);
+        padding: 2rem 5%;
+        margin-top: 5rem;
+        border-top: 2px solid #8a2be2;
+        text-align: center;
+    }
+
+    footer p {
+        font-size: 1rem;
+        color: #fff; /* DIUBAH MENJADI PUTIH */
+        margin: 0;
+        line-height: 1.8;
+    }
+
+    footer a {
+        color: #ff00ff;
+        text-decoration: none;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        padding: 0.2rem 0.5rem;
+        border-radius: 5px;
+    }
+
+    footer a:hover {
+        color: #fff;
+        background: rgba(138, 43, 226, 0.4);
+        text-shadow: 0 0 10px rgba(255, 0, 255, 0.8);
+    }
+
+    .heart-icon {
+        color: #ff0066;
+        animation: heartbeat 1.5s infinite;
+        display: inline-block;
+        margin: 0 0.3rem;
+    }
+
+    @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        25% { transform: scale(1.1); }
+        50% { transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+        .nav-links {
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .hero h1 {
+            font-size: 2rem;
+        }
+
+        .info-row {
+            grid-template-columns: 1fr;
+        }
+
+        footer {
+            padding: 1.5rem 3%;
+        } 
+        footer p {
+            font-size: 0.9rem;
+        }
+    }
+</style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">⚡ GamerHub</div>
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('home')" class="active">Home</a></li>
+                <li><a href="#" onclick="showSection('about')">About</a></li>
+                <li><a href="#" onclick="showSection('products')">Products</a></li>
+                <li><a href="#" onclick="showSection('profile')">My Profile</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <h1>🎮 Selamat Datang di GamerHub</h1>
+                <p>Destinasi Utama untuk Semua Kebutuhan Gaming Anda</p>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <h3>🛒 Belanja Mudah</h3>
+                    <p>Website ini menyediakan platform belanja online untuk produk elektronik gaming terbaik. Dengan antarmuka yang user-friendly, Anda dapat dengan mudah menemukan dan membeli produk favorit Anda.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>⚡ Produk Berkualitas</h3>
+                    <p>Kami menyediakan berbagai produk elektronik gaming berkualitas tinggi, mulai dari keyboard mechanical, mouse gaming, headset, hingga monitor gaming dengan spesifikasi terbaik di kelasnya.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💎 Harga Kompetitif</h3>
+                    <p>Dapatkan produk gaming premium dengan harga yang kompetitif. Kami berkomitmen memberikan nilai terbaik untuk setiap pembelian Anda dengan berbagai promo menarik.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🚀 Pengiriman Cepat</h3>
+                    <p>Sistem pengiriman yang cepat dan aman memastikan produk Anda sampai dengan kondisi sempurna. Kami bekerja sama dengan ekspedisi terpercaya untuk kepuasan Anda.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Section -->
+        <div id="about" class="section">
+            <div class="about-content">
+                <h2>Tentang GamerHub</h2>
+                <p>GamerHub adalah platform e-commerce terkemuka yang berfokus pada penyediaan produk elektronik gaming berkualitas tinggi untuk para gamer dan enthusiast teknologi di Indonesia.</p>
+                
+                <p>Didirikan dengan visi untuk menjadi one-stop solution bagi kebutuhan gaming, kami menawarkan berbagai macam produk dari brand-brand ternama dunia dengan jaminan kualitas dan keaslian produk.</p>
+                
+                <p><strong>Misi Kami:</strong></p>
+                <p>• Menyediakan produk gaming berkualitas dengan harga terjangkau<br>
+                • Memberikan pengalaman belanja online yang aman dan menyenangkan<br>
+                • Menghadirkan layanan pelanggan terbaik dengan respons cepat<br>
+                • Menjadi partner terpercaya untuk perjalanan gaming Anda</p>
+                
+                <p><strong>Kenapa Memilih Kami?</strong></p>
+                <p>Dengan pengalaman bertahun-tahun di industri gaming dan teknologi, tim kami memahami kebutuhan setiap gamer. Kami tidak hanya menjual produk, tetapi juga memberikan konsultasi dan rekomendasi terbaik sesuai dengan kebutuhan dan budget Anda.</p>
+                
+                <p>GamerHub berkomitmen untuk terus berinovasi dan menghadirkan produk-produk terbaru di industri gaming. Kepuasan pelanggan adalah prioritas utama kami, dan kami selalu berusaha memberikan pengalaman berbelanja yang luar biasa.</p>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="section">
+            <h2>🎯 Produk Gaming Terbaikh
+                
+            </h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">⌨️</div>
+                    <div class="product-info">
+                        <h3>Razer BlackWidow V3</h3>
+                        <p>Mechanical Gaming Keyboard dengan RGB Chroma dan Green Switch untuk performa gaming maksimal</p>
+                        <div class="price">Rp 1.899.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🖱️</div>
+                    <div class="product-info">
+                        <h3>Logitech G Pro X Superlight</h3>
+                        <p>Wireless Gaming Mouse ultra-ringan dengan sensor HERO 25K untuk akurasi sempurna</p>
+                        <div class="price">Rp 2.299.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🎧</div>
+                    <div class="product-info">
+                        <h3>SteelSeries Arctis Pro</h3>
+                        <p>Wireless Gaming Headset dengan Hi-Res Audio dan dual-battery system untuk gaming marathon</p>
+                        <div class="price">Rp 4.499.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🖥️</div>
+                    <div class="product-info">
+                        <h3>ASUS ROG Swift PG279QM</h3>
+                        <p>27" Gaming Monitor 240Hz dengan G-SYNC dan Fast IPS panel untuk visual memukau</p>
+                        <div class="price">Rp 9.999.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🎮</div>
+                    <div class="product-info">
+                        <h3>Xbox Elite Controller Series 2</h3>
+                        <p>Premium Wireless Controller dengan tombol programmable dan hair trigger locks</p>
+                        <div class="price">Rp 2.799.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">💺</div>
+                    <div class="product-info">
+                        <h3>Secretlab TITAN Evo 2022</h3>
+                        <p>Gaming Chair ergonomis dengan cold-cure foam dan 4-way L-ADAPT lumbar support</p>
+                        <div class="price">Rp 7.299.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🎤</div>
+                    <div class="product-info">
+                        <h3>Blue Yeti X Professional</h3>
+                        <p>USB Microphone dengan 4-capsule array untuk streaming dan recording berkualitas studio</p>
+                        <div class="price">Rp 2.499.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">📹</div>
+                    <div class="product-info">
+                        <h3>Elgato Stream Deck XL</h3>
+                        <p>32 LCD keys untuk kontrol streaming profesional dengan customizable icons</p>
+                        <div class="price">Rp 3.999.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">💡</div>
+                    <div class="product-info">
+                        <h3>Philips Hue Play Gradient</h3>
+                        <p>Lightstrip untuk PC Gaming dengan sync ke game untuk immersive lighting experience</p>
+                        <div class="price">Rp 4.299.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🔊</div>
+                    <div class="product-info">
+                        <h3>Creative Sound BlasterX G6</h3>
+                        <p>External Gaming DAC dan Amp dengan 7.1 virtual surround untuk audio gaming superior</p>
+                        <div class="price">Rp 2.199.000</div>
+                        <button class="btn">Beli Sekarang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Section -->
+        <div id="profile" class="section">
+            <div class="profile-section">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">👤</div>
+                        <h2>Profil Saya</h2>
+                    </div>
+                    <div class="profile-info">
+                        <div class="info-row">
+                            <span class="info-label">Nama Lengkap:</span>
+                            <span class="info-value">Agent Darrent</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Email:</span>
+                            <span class="info-value">jackpro2025@gmail.com</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">No. Telepon:</span>
+                            <span class="info-value">+62 82283748888</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Campus:</span>
+                            <span class="info-value">SMK Permata Harapan</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Tanggal Lahir:</span>
+                            <span class="info-value">15 Maret 2000</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Bergabung Sejak:</span>
+                            <span class="info-value">Januari 2025</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Status Member:</span>
+                            <span class="info-value">🌟 Premium Gamer</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Total Pembelian:</span>
+                            <span class="info-value">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>
+            © 2025 GamerHub - Toko Gaming Terbaik | Dibuat dengan 
+            <span class="heart-icon">❤️</span> oleh 
+            <a href="https://www.instagram.com/tokogaming/" target="_blank" rel="noopener noreferrer">Agent Darrent</a>
+        </p>
+        <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+            Follow kami untuk promo & update terbaru! 🎮✨
+        </p>
+    </footer>
+
+    <script>
+        function showSection(sectionId) {
+            const sections = document.querySelectorAll('.section');
+            const links = document.querySelectorAll('.nav-links a');
+            
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            links.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.getElementById(sectionId).classList.add('active');
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
